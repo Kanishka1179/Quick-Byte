@@ -1,63 +1,115 @@
 # QuickByte
 
-QuickByte is a food-delivery website project with a React app and an earlier
-standalone HTML/CSS/JavaScript prototype.
+QuickByte is a food-delivery website demo. It contains a React single-page app
+for browsing a menu and building a cart, plus an earlier standalone
+HTML/CSS/JavaScript prototype.
 
-## React app
+The React app is the recommended version for development. It uses sample menu
+data and runs entirely in the browser; it is not connected to a restaurant,
+delivery service, or payment provider.
 
-The recommended version is in [`quickbyte-react/`](./quickbyte-react/). It
-includes a browsable food menu, category filters, search, delivery-location
-selection, a shopping cart, and login/sign-up pages.
+## Features
 
-### Run locally
+- **Browse the menu:** view sample dishes with descriptions, prices, images,
+  restaurant labels, and estimated preparation times.
+- **Filter and search:** filter by category or search the menu by item name,
+  description, restaurant label, or category.
+- **Choose a delivery location:** select a suggested location, type one into
+  the location field, or request the browser's current coordinates.
+- **Manage a cart:** add dishes, change quantities, remove items, and see the
+  running total and item count.
+- **Try the account screens:** create a demo account, sign in, and sign out.
+- **Navigate the site:** visit the home, about, contact, login, and sign-up
+  pages using the shared React app layout.
 
-1. Install [Node.js](https://nodejs.org/).
-2. Open a terminal in `quickbyte-react`.
-3. Install dependencies and start the development server:
+## Run the React app
 
-   ```sh
-   npm ci
-   npm run dev
-   ```
+### Requirements
 
-4. Open the local URL printed by Vite.
+- Node.js 20.19+ or 22.12+
+- npm (included with Node.js)
 
-Useful checks:
+### Install and start
+
+From the repository root, run:
 
 ```sh
-npm run lint
-npm run build
+cd quickbyte-react
+npm ci
+npm run dev
 ```
 
-The React app uses React, React Router, and Vite. Its routes are `/`, `/about`,
-`/contact`, `/login`, and `/signup`. Menu images are served from
-`quickbyte-react/public/`.
+Vite prints a local development URL in the terminal. Open that URL in a
+browser; the server updates the page as you edit the source.
 
-## Static prototype
+### Available commands
 
-The project root also contains an earlier static version. Start at
-[`updated_home.html`](./updated_home.html); its styles, scripts, images, and
-other pages are alongside it. It does not need a package installation.
+Run these commands from `quickbyte-react/`:
 
-## Project structure
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local Vite development server. |
+| `npm run build` | Create the optimized production bundle in `dist/`. |
+| `npm run preview` | Serve the production bundle locally for a quick check. |
+| `npm run lint` | Run ESLint on the React project. |
+
+## Pages and routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Menu, category filters, search, and delivery-location selection. |
+| `/about` | Information about QuickByte. |
+| `/contact` | Contact information and form. |
+| `/login` | Demo sign-in page. |
+| `/signup` | Demo account registration page. |
+
+Unknown routes currently return the home page.
+
+## How the React app is organized
 
 ```text
-.
-├── quickbyte-react/       # React application and Vite configuration
-│   ├── public/            # Food and branding images
-│   └── src/               # Pages, components, and app state
-├── updated_home.html      # Static prototype home page
-├── about.html
-├── contact.html
-├── login.html
-├── signup.html
-├── scriptfinal.js
-└── styles.css
+quickbyte-react/
+├── public/                 # Food photos, logos, and other static assets
+├── src/
+│   ├── components/         # Shared page layout and cart sidebar
+│   ├── pages/              # Home, about, contact, login, and signup pages
+│   ├── App.jsx              # Route definitions
+│   ├── AuthContext.jsx      # Demo account and current-user state
+│   ├── CartContext.jsx      # Cart items, quantities, totals, and checkout
+│   └── styles.css           # Main app styles
+├── index.html
+└── package.json
 ```
 
-## Demo limitations
+The menu is currently defined as sample data in `src/pages/HomePage.jsx`.
+Shared account and cart state is provided through React context. Images in
+`public/` are served from the site root, so a file such as
+`public/Margherita-Pizza.webp` is referenced as `/Margherita-Pizza.webp`.
 
-This is a front-end demonstration: checkout does not process a real payment,
-and there is no server or database. Demo account details are stored in browser
-storage and are not suitable for real credentials. The React cart resets when
-the page is refreshed.
+## Static HTML prototype
+
+The repository root also contains a no-build prototype. Open
+[`updated_home.html`](./updated_home.html) in a browser to view its menu. The
+related pages are `about.html`, `contact.html`, `login.html`, and `signup.html`;
+the prototype's shared styling and menu/cart behavior are in `styles.css` and
+`scriptfinal.js`. Keep the image files beside these pages so their relative
+image paths resolve.
+
+## Demo behavior and limitations
+
+- There is no backend, database, restaurant inventory, order tracking, or real
+  payment processing. Checkout only displays a confirmation in the browser.
+- Demo account data is stored in browser `localStorage`, including passwords.
+  Do not use real or reused passwords; this is not production authentication.
+- The React cart is kept in memory and resets when the page is refreshed.
+- Current-location selection requires browser permission and a supported
+  browser context. The app displays coordinates; it does not convert them to a
+  street address.
+- Search and location selection operate on the sample data and do not contact
+  an external service.
+
+## Technology
+
+- React 19 and React Router
+- Vite 7
+- JavaScript, HTML, and CSS
